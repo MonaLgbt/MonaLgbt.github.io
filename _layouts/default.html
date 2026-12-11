@@ -11,28 +11,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
+
 <body>
   <aside class="sidebar">
     {% include sidebar.html %}
   </aside>
 
+  {% if page.protected %}
+    {% include login.html %}
+  {% endif %}
 
-{% include login.html %}
+  <main id="content"
+        {% if page.protected %}style="display:none"{% endif %}>
+    {{ content }}
+  </main>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-    if (sessionStorage.getItem("authenticated") === "true") {
-        document.getElementById("protected-content").style.display = "block";
+if (sessionStorage.getItem('auth') === '1') {
+    const c = document.getElementById('content');
+    if (c) c.style.display = 'block';
 
-        const loginBox = document.getElementById("login-box");
-        if (loginBox) {
-            loginBox.style.display = "none";
-        }
-    }
-});
+    const l = document.getElementById('login');
+    if (l) l.style.display = 'none';
+}
 </script>
 
-  
+
 <h1 class="page-title">{{ page.title }}</h1>
 <!-- <h1>{{ page.title }}</h1> -->
 {{ content }}
