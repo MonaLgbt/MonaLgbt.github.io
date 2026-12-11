@@ -16,6 +16,23 @@
     {% include sidebar.html %}
   </aside>
 
+
+{% include login.html %}
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    if (sessionStorage.getItem("authenticated") === "true") {
+        document.getElementById("protected-content").style.display = "block";
+
+        const loginBox = document.getElementById("login-box");
+        if (loginBox) {
+            loginBox.style.display = "none";
+        }
+    }
+});
+</script>
+
+  
 <h1 class="page-title">{{ page.title }}</h1>
 <!-- <h1>{{ page.title }}</h1> -->
 {{ content }}
