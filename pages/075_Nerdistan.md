@@ -1,6 +1,7 @@
 ---
 title: Test 75
 layout: default
+protected: true
 ---
 
 [Zurück zu index.md](../index.md)
