@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geschützter Bereich</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+#content {
+    display: none;
+}
+
+input {
+    padding: 8px;
+}
+
+button {
+    padding: 8px 12px;
+}
+</style>
+
+<script>
+function checkPassword() {
+    const password = document.getElementById('password').value;
+
+    if (password === 'MeinGeheimesPasswort123') {
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+    } else {
+        alert('Falsches Passwort');
+    }
+}
+</script>
+</head>
+<body>
+
+<div id="login">
+    <h1>Zugang geschützt</h1>
+    <p>Bitte Passwort eingeben:</p>
+
+    <input type="password" id="password">
+    <button onclick="checkPassword()">Anmelden</button>
+</div>
+
+<div id="content">
+    <h1>Willkommen</h1>
+    <p>Hier stehen die eigentlichen Inhalte.</p>
+</div>
+
+</body>
+</html>
