@@ -1,24 +1,17 @@
-<div id="login-box">
-    <h2>Zugang</h2>
+<div id="login">
+    <h2>Passwort</h2>
 
-    <input
-        type="password"
-        id="password"
-        placeholder="Passwort">
-
-    <button onclick="login()">Anmelden</button>
+    <input type="password" id="pw">
+    <button onclick="login()">OK</button>
 </div>
 
 <script>
 function login() {
-    const password = document.getElementById("password").value;
-
-    // Passwort-Hash oder Passwort
-    if (password === "123") {
-        sessionStorage.setItem("authenticated", "true");
+    if (document.getElementById('pw').value === '123') {
+        sessionStorage.setItem('auth', '1');
         location.reload();
     } else {
-        alert("Passwort falsch");
+        alert('Falsches Passwort');
     }
 }
 </script>
